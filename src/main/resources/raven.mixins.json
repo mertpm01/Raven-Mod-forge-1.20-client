@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "com.ornek.raven.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "raven.refmap.json",
+  "client": []
+}

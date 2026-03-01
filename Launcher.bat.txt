@@ -1,0 +1,42 @@
+@echo off
+cls
+color 0A
+title Raven Client Launcher v1.0
+
+echo ========================================
+echo     RAVEN CLIENT LAUNCHER
+echo ========================================
+echo.
+echo Compiling launcher...
+echo.
+
+cd /d "%~dp0"
+
+rem Check if compiled
+if not exist "build\classes\java\main\com\ornek\raven\launcher\LauncherGUI.class" (
+    echo Launcher not compiled! Building...
+    call gradlew.bat classes
+    if errorlevel 1 (
+        echo.
+        echo ERROR: Build failed!
+        pause
+        exit /b 1
+    )
+)
+
+echo.
+echo Starting Raven Client Launcher...
+echo.
+
+java -cp "build\classes\java\main" com.ornek.raven.launcher.LauncherGUI
+
+if errorlevel 1 (
+    echo.
+    echo ERROR: Failed to start launcher!
+    echo.
+    echo Make sure Java is installed and in PATH.
+    pause
+    exit /b 1
+)
+
+pause
